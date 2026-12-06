@@ -2,14 +2,14 @@
 
 # 研墨 (ResearchInk)
 
-[![Tests](https://img.shields.io/badge/tests-75%20passed-green)](https://github.com/dreamnight16/research-ink/actions)
+[![Backend tests](https://img.shields.io/badge/backend%20tests-100%20passed-green)](https://github.com/dreamnight16/research-ink/actions)
 [![Python](https://img.shields.io/badge/python-3.11+-blue)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Android%20%7C%20iOS-lightgrey)]()
 
 **A research assistant that runs on your own machine. Your data stays put.**
 
-Unlike general-purpose AI chat, ResearchInk is purpose-built for researchers: deconstruct vague advisor directions, track papers across multiple sources, cross-validate formula derivations, evaluate project proposals objectively, and assist with thesis writing. Five purpose-built tools, each with its own interface — not crammed into a single chat box.
+Unlike general-purpose AI chat, ResearchInk is purpose-built for researchers: deconstruct vague advisor directions, track papers across multiple sources, cross-validate formula derivations, evaluate project proposals objectively, and assist with thesis writing. Six purpose-built tools, each with its own interface — not crammed into a single chat box.
 
 Three core principles: **data stays local, formulas must not be wrong, plugin system for extensibility.** Plus AI-powered dedup, research gap finder, and AI-text humanizer.
 
@@ -68,6 +68,13 @@ npm run dev
 
 Open `http://localhost:5173` in your browser.
 
+**Backend tests:**
+```bash
+python -m pytest -q
+```
+
+Expect `100 passed` (backend only; the frontend has separate Vitest tests).
+
 **Docker:**
 ```bash
 docker compose up
@@ -106,7 +113,7 @@ The mobile app connects to your desktop backend over the same WiFi network:
 
 ## Features
 
-Five tabs across the top (+ chat panel on the right): Advisor Decoder, Paper Tracker, Project Reviewer, Formula Validator, Thesis Writer.
+Six tabs across the top (+ chat panel on the right): Advisor Decoder, Paper Tracker, Project Reviewer, Formula Validator, Thesis Writer, Project Lab.
 
 ### Advisor Decoder
 
@@ -130,6 +137,10 @@ Split-pane LaTeX source and rendered preview. Submit for dual-channel validation
 
 Generates structured outlines with estimated word counts. Supports BibTeX paste-and-parse. Bottom panel has an "AI-text humanizer" tool that detects AI writing traces and auto-cleans.
 
+### Project Lab
+
+Structured project → experiment records backed by SQLite. Every save writes a version snapshot, so projects and experiments can be checkpointed and rolled back to an earlier state. Deleting a project also deletes its version history.
+
 ---
 
 ## Plugin System
@@ -146,7 +157,7 @@ Plugins live in `~/.research-ink/plugins/`. Load them via Settings → Plugin Ma
 | Task Scheduler | Auto-fetch papers hourly |
 | WebSocket | Real-time push of paper updates to frontend |
 | Security Layer | 3-tier data classification + cloud operation interception + audit logs |
-| Storage | SQLite (structured) + ChromaDB (vectors) + local files |
+| Storage | SQLite (structured data) + ChromaDB (vectors) + local files (config, plugins) |
 
 ## Data Security
 
@@ -154,7 +165,14 @@ Default: all operations use local Ollama. Cloud API keys are optional — if you
 
 - Confidential data is forced local; cloud operations are auto-blocked
 - Cloud outbound traffic has audit logs
-- Data stored in `~/.research-ink/`, backup anytime
+- Data is stored in `~/.research-ink/`. There is no built-in backup/restore: stop the app, then copy the whole directory (including `research.db-wal` / `-shm` if present) to back it up
+
+## Limitations
+
+- The paper tracker fetches metadata and abstracts live; fetched papers are not persisted, and no production code path writes documents into ChromaDB. `/api/knowledge/search` therefore returns empty results on a default install.
+- Retrieval and summaries use titles and abstracts only.
+- There is no built-in backup/restore; copying the data directory manually (while stopped) is the only supported backup.
+- The Tauri desktop shell packages the React frontend only. It does not bundle or start the Python backend; Ollama is not bundled either.
 
 ## Tech Stack
 

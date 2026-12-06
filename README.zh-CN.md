@@ -2,14 +2,14 @@
 
 # 研墨 / ResearchInk
 
-[![Tests](https://img.shields.io/badge/tests-75%20passed-green)](https://github.com/dreamnight16/research-ink/actions)
+[![Backend tests](https://img.shields.io/badge/backend%20tests-100%20passed-green)](https://github.com/dreamnight16/research-ink/actions)
 [![Python](https://img.shields.io/badge/python-3.11+-blue)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Android%20%7C%20iOS-lightgrey)]()
 
 **一个跑在你电脑上、数据不出门的科研助手。**
 
-跟通用 AI 聊天不一样。研墨是专门给做科研的人用的：能拆解导师给的模糊方向、跨源追踪最新论文、交叉验证公式推导、客观评估项目方案、辅助论文写作。五个工具各有各的界面，不是塞进一个聊天框里将就。
+跟通用 AI 聊天不一样。研墨是专门给做科研的人用的：能拆解导师给的模糊方向、跨源追踪最新论文、交叉验证公式推导、客观评估项目方案、辅助论文写作。六个工具各有各的界面，不是塞进一个聊天框里将就。
 
 核心就三条：**数据不出本机、公式不允许出错、支持装自己的插件。** 附带 AI 去重、AI 找思路、去 AI 味。
 
@@ -44,6 +44,13 @@ npm run dev
 
 浏览器打开 `http://localhost:5173`。
 
+**后端测试：**
+```bash
+python -m pytest -q
+```
+
+预期 `100 passed`（仅后端；前端有独立的 Vitest 测试）。
+
 **Docker：**
 ```bash
 docker compose up
@@ -59,7 +66,7 @@ docker compose up
 | macOS 12+（Apple Silicon） | `.dmg` | ~50MB |
 | Linux (x86_64) | `.AppImage` / `.deb` | ~50MB |
 
-桌面应用使用 Tauri 壳打包 React 前端，自动启动 Python 后端。需 Python 3.11+ 和 Ollama。
+桌面应用使用 Tauri 壳打包 React 前端，不内置也不启动 Python 后端，需另行启动后端。需 Python 3.11+ 和 Ollama。
 
 ### 移动端（配套应用）
 
@@ -82,7 +89,7 @@ docker compose up
 
 ## 功能
 
-顶部五个标签页（+ 右侧聊天面板）：读懂导师、追新论文、审项目、验公式、写论文。
+顶部六个标签页（+ 右侧聊天面板）：读懂导师、追新论文、审项目、验公式、写论文、项目实验室。
 
 ### 读懂导师
 
@@ -106,6 +113,10 @@ docker compose up
 
 生成结构化大纲，含估算字数。支持 BibTeX 粘贴解析。底部面板有「去 AI 味」工具，检测 AI 写作痕迹并自动清理。
 
+### 项目实验室
+
+用 SQLite 结构化记录项目 → 实验。每次保存自动写入版本快照，可为项目和实验打检查点并回滚到较早状态。删除项目会同时删除其版本历史。
+
 ---
 
 ## 插件系统
@@ -122,7 +133,7 @@ docker compose up
 | 任务调度器 | 每小时自动抓取论文 |
 | WebSocket | 实时推送论文更新到前端 |
 | 安全层 | 三级数据分类 + 云端操作拦截 + 审计日志 |
-| 存储 | SQLite（结构化）+ ChromaDB（向量）+ 本地文件 |
+| 存储 | SQLite（结构化数据）+ ChromaDB（向量）+ 本地文件（配置、插件） |
 
 ## 数据安全
 
@@ -130,7 +141,14 @@ docker compose up
 
 - 机密数据强制本地；云端操作自动拦截
 - 云端出站流量有审计日志
-- 数据存储在 `~/.research-ink/`，随时备份
+- 数据存储在 `~/.research-ink/`。没有内置备份/恢复：停止应用后复制整个目录（如存在 `research.db-wal` / `-shm` 一并复制）即为备份
+
+## 限制
+
+- 追新论文为实时抓取元数据与摘要，抓到的论文不会落库；生产代码没有任何路径把文档写入 ChromaDB，因此默认安装下 `/api/knowledge/search` 返回空结果。
+- 检索与摘要只使用题名和摘要。
+- 没有内置备份/恢复；唯一受支持的备份方式是在停止应用后手动复制数据目录。
+- Tauri 桌面壳只打包 React 前端，不内置也不启动 Python 后端；Ollama 同样需要单独安装。
 
 ## 技术栈
 

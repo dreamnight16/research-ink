@@ -2,14 +2,14 @@
 
 # 研墨 / ResearchInk
 
-[![Tests](https://img.shields.io/badge/tests-75%20passed-green)](https://github.com/dreamnight16/research-ink/actions)
+[![Backend tests](https://img.shields.io/badge/backend%20tests-100%20passed-green)](https://github.com/dreamnight16/research-ink/actions)
 [![Python](https://img.shields.io/badge/python-3.11+-blue)](https://www.python.org/)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Android%20%7C%20iOS-lightgrey)]()
 
 **一個跑在你電腦上、資料不出門的科研助手。**
 
-跟通用 AI 聊天不一樣。研墨是專門給做科研的人用的：能拆解指導教授給的模糊方向、跨來源追蹤最新論文、交叉驗證公式推導、客觀評估專案方案、輔助論文寫作。五個工具各有各的介面，不是塞進一個聊天框裡將就。
+跟通用 AI 聊天不一樣。研墨是專門給做科研的人用的：能拆解指導教授給的模糊方向、跨來源追蹤最新論文、交叉驗證公式推導、客觀評估專案方案、輔助論文寫作。六個工具各有各的介面，不是塞進一個聊天框裡將就。
 
 核心就三條：**資料不出本機、公式不允許出錯、支援裝自己的外掛程式。** 附帶 AI 去重、AI 找思路、去 AI 味。
 
@@ -19,6 +19,16 @@
 
 需要 Python 3.11+、Node.js 18+ 和 Ollama。
 
+**一鍵安裝：**
+```bash
+# Linux / macOS
+curl -fsSL https://raw.githubusercontent.com/dreamnight16/research-ink/master/scripts/install.sh | bash
+
+# Windows (PowerShell)
+Invoke-WebRequest https://raw.githubusercontent.com/dreamnight16/research-ink/master/scripts/install.ps1 | Invoke-Expression
+```
+
+**手動安裝：**
 ```bash
 pip install -e ".[dev]"
 python -m backend.main
@@ -34,6 +44,18 @@ npm run dev
 
 瀏覽器開啟 `http://localhost:5173`。
 
+**後端測試：**
+```bash
+python -m pytest -q
+```
+
+預期 `100 passed`（僅後端；前端有獨立的 Vitest 測試）。
+
+**Docker：**
+```bash
+docker compose up
+```
+
 ### 桌面應用程式
 
 從 [Releases](https://github.com/dreamnight16/research-ink/releases) 下載安裝包：
@@ -44,7 +66,7 @@ npm run dev
 | macOS 12+（Apple Silicon） | `.dmg` | ~50MB |
 | Linux (x86_64) | `.AppImage` / `.deb` | ~50MB |
 
-桌面應用程式使用 Tauri 殼打包 React 前端，自動啟動 Python 後端。需 Python 3.11+ 和 Ollama。
+桌面應用程式使用 Tauri 殼打包 React 前端，不內建也不啟動 Python 後端，需另行啟動後端。需 Python 3.11+ 和 Ollama。
 
 ### 行動端（配套應用）
 
@@ -57,6 +79,7 @@ npm run dev
 
 1. 桌面端打開 **設定 → 行動端配對**，生成配對碼
 2. 行動端輸入桌面 IP 和配對碼完成連接
+3. 手機即成為桌面功能的遙控器
 
 ### Qt 桌面（已廢棄）
 
@@ -66,7 +89,7 @@ npm run dev
 
 ## 功能
 
-頂部五個標籤頁（+ 右側聊天面板）：讀懂導師、追新論文、審專案、驗公式、寫論文。
+頂部六個標籤頁（+ 右側聊天面板）：讀懂導師、追新論文、審專案、驗公式、寫論文、專案實驗室。
 
 ### 讀懂導師
 
@@ -90,6 +113,10 @@ npm run dev
 
 產生結構化大綱，含估算字數。支援 BibTeX 貼上解析。底部面板有「去 AI 味」工具，偵測 AI 寫作痕跡並自動清理。
 
+### 專案實驗室
+
+用 SQLite 結構化記錄專案 → 實驗。每次儲存自動寫入版本快照，可為專案和實驗建立檢查點並回復到較早狀態。刪除專案會同時刪除其版本歷史。
+
 ---
 
 ## 外掛程式系統
@@ -106,7 +133,7 @@ npm run dev
 | 任務排程器 | 每小時自動抓取論文 |
 | WebSocket | 即時推送論文更新到前端 |
 | 安全層 | 三級資料分類 + 雲端操作攔截 + 稽核日誌 |
-| 儲存 | SQLite（結構化）+ ChromaDB（向量）+ 本地檔案 |
+| 儲存 | SQLite（結構化資料）+ ChromaDB（向量）+ 本地檔案（設定、外掛程式） |
 
 ## 資料安全
 
@@ -114,7 +141,14 @@ npm run dev
 
 - 機密資料強制本地；雲端操作自動攔截
 - 雲端出站流量有稽核日誌
-- 資料儲存在 `~/.research-ink/`，隨時備份
+- 資料儲存在 `~/.research-ink/`。沒有內建備份/還原：停止應用程式後複製整個目錄（若存在 `research.db-wal` / `-shm` 一併複製）即為備份
+
+## 限制
+
+- 追新論文僅即時抓取中繼資料與摘要，抓到的論文不會落庫；生產程式碼沒有任何路徑把文件寫入 ChromaDB，因此預設安裝下 `/api/knowledge/search` 回傳空結果。
+- 檢索與摘要只使用標題和摘要。
+- 沒有內建備份/還原；唯一受支援的備份方式是在停止應用程式後手動複製資料目錄。
+- Tauri 桌面殼只打包 React 前端，不內建也不啟動 Python 後端；Ollama 同樣需要另外安裝。
 
 ## 技術棧
 
