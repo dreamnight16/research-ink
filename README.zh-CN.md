@@ -29,7 +29,12 @@
 | <img src="docs/screenshots/dndl/empty-390.png" alt="390 像素宽下的空搜索结果" width="300"> | <img src="docs/screenshots/dndl/failure-1440.png" alt="1440 像素宽下的后端不可达状态" width="620"> |
 | 没有匹配结果时给出明确空态，不生成占位论文。 | 后端停止时页面直接说明读取失败，不显示成“没有论文”。 |
 
-界面按 DNDL 2.0 实现：84px 工具导轨、62px 顶栏、1.5px 边线、实色硬偏移，以及共享的运动 token。对象表、token 角色、完整截图清单和验证命令见 [docs/dndl-2.0.md](docs/dndl-2.0.md)。
+| 移动端配对（390×844） | 已连接（390×844） | 配对失败（390×844） |
+| --- | --- | --- |
+| <img src="docs/screenshots/dndl/mobile-pair-390.png" alt="390 像素宽下的移动端配对页" width="240"> | <img src="docs/screenshots/dndl/mobile-connected-390.png" alt="390 像素宽下的已连接移动壳" width="240"> | <img src="docs/screenshots/dndl/mobile-error-390.png" alt="390 像素宽下的配对失败" width="240"> |
+| Capacitor 移动壳自动发现桌面端，失败时可手动填写 IP，再输入 6 位配对码。 | 用本机后端真实生成的一次性配对码换取 token；页面显示已连接地址和凭据保存位置。 | 错误或过期的配对码显示为配对失败，不伪装成连接成功。 |
+
+Web 工作台按 DNDL 2.0 实现：84px 工具导轨、62px 顶栏、1.5px 边线、实色硬偏移，以及共享的运动 token。Capacitor 移动壳在独立的单列构图中复用同一套 token 角色与材质规则。对象表、token 角色、完整截图清单和验证命令见 [docs/dndl-2.0.md](docs/dndl-2.0.md)。
 
 ---
 
@@ -110,16 +115,20 @@ docker compose up
 
 ### 移动端（配套应用）
 
-移动端通过局域网连接桌面后端：
+移动壳是 Capacitor WebView 工程，通过局域网连接桌面后端。当前只实现配对与连接状态，桌面六个工具尚未映射为移动端操作。
 
-| 平台 | 格式 |
-|------|------|
-| Android 8+ | `.apk` |
-| iOS 16+ | 开发者签名 `.ipa` |
+仓库不包含预构建的 `.apk` 或 `.ipa`，需从源码构建。目标平台为 Android 8+ 与 iOS 16+，但本次没有运行任何原生容器。
 
 1. 桌面端打开 **设置 → 移动端配对**，生成配对码
 2. 移动端输入桌面 IP 和配对码完成连接
-3. 手机即成为桌面功能的遥控器
+3. 配对成功后显示已连接地址与凭据保存位置
+
+```
+cd mobile
+npm ci
+npm run build
+npm run preview -- --port 5174
+```
 
 ### Qt 桌面（已废弃）
 

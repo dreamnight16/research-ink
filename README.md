@@ -31,7 +31,12 @@ Ships as a Tauri desktop app and a local web UI. Windows, Linux, and macOS are t
 | <img src="docs/screenshots/dndl/empty-390.png" alt="Empty search result at 390px wide" width="300"> | <img src="docs/screenshots/dndl/failure-1440.png" alt="Backend unreachable state at 1440px wide" width="620"> |
 | A query with no matches gets an explicit empty state, not placeholder papers. | With the backend stopped, the page names the read failure instead of showing an empty library. |
 
-The interface follows DNDL 2.0: an 84px tool rail, a 62px top bar, 1.5px edges, solid hard shadows, and transitions built on the shared motion tokens. The object table, token roles, full screenshot set, and verification commands are in [docs/dndl-2.0.md](docs/dndl-2.0.md).
+| Mobile pairing (390×844) | Connected (390×844) | Pairing error (390×844) |
+| --- | --- | --- |
+| <img src="docs/screenshots/dndl/mobile-pair-390.png" alt="Mobile pairing screen at 390px wide" width="240"> | <img src="docs/screenshots/dndl/mobile-connected-390.png" alt="Connected mobile shell at 390px wide" width="240"> | <img src="docs/screenshots/dndl/mobile-error-390.png" alt="Pairing error at 390px wide" width="240"> |
+| The Capacitor shell finds the desktop or accepts a manual IP, then asks for a 6-digit code. | A real one-time code from the local backend is exchanged for a token; the address and credential location are shown. | A wrong or expired code is reported as a pairing failure, not as a connection. |
+
+The Web workbench follows DNDL 2.0: an 84px tool rail, a 62px top bar, 1.5px edges, solid hard shadows, and transitions built on the shared motion tokens. The Capacitor mobile shell reuses the same token roles and material rules in its own single-column composition. The object table, token roles, full screenshot set, and verification commands are in [docs/dndl-2.0.md](docs/dndl-2.0.md).
 
 ---
 
@@ -112,16 +117,20 @@ Download the installer for your platform from [Releases](https://github.com/drea
 
 ### Mobile App (Companion)
 
-The mobile app connects to your desktop backend over the same WiFi network:
+The mobile shell is a Capacitor WebView target. It connects to the desktop backend over the same WiFi network and currently implements pairing and connection status; the six desktop tools are not mapped to mobile actions.
 
-| Platform | Format |
-|----------|--------|
-| Android 8+ | `.apk` |
-| iOS 16+ | Developer-signed `.ipa` |
+The repository contains no prebuilt `.apk` or `.ipa`; build the shell from source. Android 8+ and iOS 16+ are the target platforms, but no native container was run in this change.
 
 1. On desktop: go to **Settings → 移动端配对**, generate a pairing code
 2. On mobile: enter the desktop IP and pairing code to connect
-3. Your phone becomes a remote control for all desktop features
+3. After pairing, the shell shows the connected address and where the token is stored
+
+```
+cd mobile
+npm ci
+npm run build
+npm run preview -- --port 5174
+```
 
 ### Desktop App (Legacy / Qt)
 
