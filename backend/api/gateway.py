@@ -161,7 +161,7 @@ def create_app(config: Config) -> FastAPI:
         await llm_router.close()
         storage.close()
 
-    app = FastAPI(title="研墨", version="1.0.0", lifespan=lifespan)
+    app = FastAPI(title="研墨", version="1.2.0", lifespan=lifespan)
 
     @app.exception_handler(Exception)
     async def global_exception_handler(request: Request, exc: Exception):

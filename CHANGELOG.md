@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.2.0] - 2026-12-07
+
+### Changed — DNDL 2.0
+
+- The web and mobile interfaces were rebuilt on DNDL 2.0 (upstream revision 72b8eb4). The mobile shell now loads the 2.0 vendor tokens and fonts; the 1.0 token, material and motion files were removed.
+- README screenshots were refreshed from the current build in all four languages.
+
+### Fixed
+
+- Mobile pairing now reports connected, invalid-code and disconnected states correctly against the local backend; the layout was checked at 390×844.
+
 ## [1.1.0] - 2026-10-08
 
 ### Added — DreamNight Design Language (DNDL v1.0)

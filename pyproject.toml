@@ -1,6 +1,6 @@
 [project]
 name = "research-ink"
-version = "1.0.0"
+version = "1.2.0"
 description = "研墨 · 本地优先的科研助手"
 readme = "README.md"
 license = "MIT"
