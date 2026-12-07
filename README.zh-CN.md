@@ -13,6 +13,24 @@
 
 核心就三条：**数据不出本机、公式不允许出错、支持装自己的插件。** 附带 AI 去重、AI 找思路、去 AI 味。
 
+## 界面
+
+![研墨追新论文：1440×900 下的论文库与专注阅读器](docs/screenshots/dndl/library-reader-1440.png)
+
+*本机后端已加载 8 篇论文。桌面宽度下左侧 84px 工具导轨负责切换工具，论文库和阅读器在同一页并排；截图为当前构建在 1440×900 的实际运行画面。*
+
+| 手机论文列表（390×844） | 手机阅读器（390×844） |
+| --- | --- |
+| <img src="docs/screenshots/dndl/library-390.png" alt="390 像素宽下的论文库" width="300"> | <img src="docs/screenshots/dndl/reader-390.png" alt="390 像素宽下的专注阅读器" width="300"> |
+| 单列列表，底部是工具导轨。 | 点选论文后阅读器覆盖工作区；返回按钮或 Escape 关闭。 |
+
+| 空搜索结果（390×844） | 后端不可达（1440×900） |
+| --- | --- |
+| <img src="docs/screenshots/dndl/empty-390.png" alt="390 像素宽下的空搜索结果" width="300"> | <img src="docs/screenshots/dndl/failure-1440.png" alt="1440 像素宽下的后端不可达状态" width="620"> |
+| 没有匹配结果时给出明确空态，不生成占位论文。 | 后端停止时页面直接说明读取失败，不显示成“没有论文”。 |
+
+界面按 DNDL 2.0 实现：84px 工具导轨、62px 顶栏、1.5px 边线、实色硬偏移，以及共享的运动 token。对象表、token 角色、完整截图清单和验证命令见 [docs/dndl-2.0.md](docs/dndl-2.0.md)。
+
 ---
 
 ## 为什么是研墨？
@@ -111,7 +129,7 @@ docker compose up
 
 ## 功能
 
-顶部六个标签页（+ 右侧聊天面板）：读懂导师、追新论文、审项目、验公式、写论文、项目实验室。
+左侧 84px 工具导轨中的六个工具（对话按需打开）：读懂导师、追新论文、审项目、验公式、写论文、项目实验室。
 
 ### 读懂导师
 
@@ -179,7 +197,7 @@ docker compose up
 | 后端 | Python, FastAPI, SQLite, ChromaDB, SymPy, SciPy |
 | 前端 | React 18, TypeScript, Vite, KaTeX |
 | 桌面壳 | Tauri (Rust) |
-| 字体 | Noto Sans SC, Noto Serif SC |
+| 字体 | DNDL 2.0 打包：Dela Gothic One、M PLUS Rounded 1c、Noto Sans SC/JP、Zen Maru Gothic、等宽字体 |
 
 ## 相关项目
 

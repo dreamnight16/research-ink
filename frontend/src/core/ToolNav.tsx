@@ -1,5 +1,6 @@
 import React from 'react';
 import type { ToolDefinition } from './pluginRegistry';
+import { dndlPress } from '../shared/dndl';
 
 interface ToolNavProps {
   tools: ToolDefinition[];
@@ -8,13 +9,12 @@ interface ToolNavProps {
 }
 
 /**
- * 工具导航：左侧一列品牌实色块。
- * 当前工具整块填充该工具的品牌色，并同时给出「当前」文字标记，
- * 位置状态不只靠颜色表达。
+ * Tools are the primary objects of the workbench. The rail shows object identity
+ * (number and name) and the current object in text, not only in colour.
  */
 export const ToolNav: React.FC<ToolNavProps> = ({ tools, active, onSelect }) => (
   <nav className="ink-nav" aria-label="研究工具">
-    <p className="ink-kicker ink-nav__head">工作台</p>
+    <p className="ink-nav__head">工具</p>
     {tools.map((tool, index) => {
       const isActive = tool.name === active;
       return (
@@ -22,16 +22,18 @@ export const ToolNav: React.FC<ToolNavProps> = ({ tools, active, onSelect }) => 
           key={tool.name}
           type="button"
           data-tool={tool.name}
-          className="ink-tile dn-interactive dn-rise"
-          style={{ ['--dn-enter-index' as string]: String(index) }}
+          className="ink-tile"
           aria-current={isActive ? 'page' : undefined}
-          onClick={() => onSelect(tool.name)}
+          title={tool.displayName}
+          onClick={(event) => {
+            onSelect(tool.name);
+            dndlPress(event.currentTarget);
+          }}
         >
-          <span className="ink-kicker">
-            {String(index + 1).padStart(2, '0')} · {tool.kicker}
-          </span>
+          <span className="ink-tile__index">{String(index + 1).padStart(2, '0')}</span>
           <span className="ink-tile__label">{tool.displayName}</span>
-          <span className="ink-tile__here">当前工具</span>
+          <span className="ink-tile__here">当前</span>
+          <span className="ink-sr">{tool.kicker}</span>
         </button>
       );
     })}

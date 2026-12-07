@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { setTransparencyPreference, transparencyOff } from './transparency';
 
 interface LLMSettings {
   ollama_base_url: string;
@@ -48,7 +47,6 @@ export const Settings: React.FC<Props> = ({ onClose }) => {
   /** 服务端没有登记配对码时为 true，此时界面必须说明该码不可用 */
   const [pairIsLocalOnly, setPairIsLocalOnly] = useState(false);
   const [ipIsFallback, setIpIsFallback] = useState(false);
-  const [noTransparency, setNoTransparency] = useState(transparencyOff);
 
   useEffect(() => {
     fetch('http://127.0.0.1:8000/api/settings')
@@ -340,25 +338,6 @@ export const Settings: React.FC<Props> = ({ onClose }) => {
             </>
           )}
 
-          <section className="ink-panel">
-            <p className="ink-kicker">外观</p>
-            <h3 className="ink-h3" style={{ marginTop: 4 }}>界面材质</h3>
-            <p className="ink-note ink-note--sm" style={{ marginTop: 6 }}>
-              设置抽屉使用 DNDL 的半透明材质。系统启用「减少透明效果」时会自动回退为不透明，
-              也可以在这里手动关闭。
-            </p>
-            <label className="ink-check" style={{ marginTop: 12 }}>
-              <input
-                type="checkbox"
-                checked={noTransparency}
-                onChange={(e) => {
-                  setNoTransparency(e.target.checked);
-                  setTransparencyPreference(e.target.checked);
-                }}
-              />
-              <span>关闭半透明效果，覆盖层使用不透明背景</span>
-            </label>
-          </section>
         </div>
       </div>
     </>

@@ -13,7 +13,25 @@ Unlike general-purpose AI chat, ResearchInk is purpose-built for researchers: de
 
 Three core principles: **data stays local, formulas must not be wrong, plugin system for extensibility.** Plus AI-powered dedup, research gap finder, and AI-text humanizer.
 
-Desktop application, not a web app. Runs on Windows, Linux, and macOS.
+Ships as a Tauri desktop app and a local web UI. Windows, Linux, and macOS are the target desktop platforms.
+
+## Interface
+
+![ResearchInk Paper Tracker at 1440×900: paper library and focused reading pane](docs/screenshots/dndl/library-reader-1440.png)
+
+*Paper Tracker with eight papers loaded from the local backend. At desktop width the 84px tool rail switches tools, and the library and reader share one page. Captured from this build at 1440×900.*
+
+| Mobile paper list (390×844) | Mobile reader (390×844) |
+| --- | --- |
+| <img src="docs/screenshots/dndl/library-390.png" alt="Paper Tracker library at 390px wide" width="300"> | <img src="docs/screenshots/dndl/reader-390.png" alt="Focused reader at 390px wide" width="300"> |
+| One column, with the tool rail along the bottom. | Selecting a paper opens the reader over the workspace; Back or Escape closes it. |
+
+| Empty search result (390×844) | Backend unreachable (1440×900) |
+| --- | --- |
+| <img src="docs/screenshots/dndl/empty-390.png" alt="Empty search result at 390px wide" width="300"> | <img src="docs/screenshots/dndl/failure-1440.png" alt="Backend unreachable state at 1440px wide" width="620"> |
+| A query with no matches gets an explicit empty state, not placeholder papers. | With the backend stopped, the page names the read failure instead of showing an empty library. |
+
+The interface follows DNDL 2.0: an 84px tool rail, a 62px top bar, 1.5px edges, solid hard shadows, and transitions built on the shared motion tokens. The object table, token roles, full screenshot set, and verification commands are in [docs/dndl-2.0.md](docs/dndl-2.0.md).
 
 ---
 
@@ -113,7 +131,7 @@ The mobile app connects to your desktop backend over the same WiFi network:
 
 ## Features
 
-Six tabs across the top (+ chat panel on the right): Advisor Decoder, Paper Tracker, Project Reviewer, Formula Validator, Thesis Writer, Project Lab.
+Six tools in the 84px left rail (+ a chat panel on demand): Advisor Decoder, Paper Tracker, Project Reviewer, Formula Validator, Thesis Writer, Project Lab.
 
 ### Advisor Decoder
 
@@ -181,7 +199,7 @@ Default: all operations use local Ollama. Cloud API keys are optional — if you
 | Backend | Python, FastAPI, SQLite, ChromaDB, SymPy, SciPy |
 | Frontend | React 18, TypeScript, Vite, KaTeX |
 | Desktop Shell | Tauri (Rust) |
-| Fonts | Noto Sans SC, Noto Serif SC |
+| Fonts | DNDL 2.0 bundled: Dela Gothic One, M PLUS Rounded 1c, Noto Sans SC/JP, Zen Maru Gothic, mono |
 
 ## Related
 
