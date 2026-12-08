@@ -237,7 +237,7 @@ button.ink-tag:hover{background:var(--dn-surface);border-color:var(--sys-ink)}
 .ink-flag{
   display:inline-flex;align-items:center;gap:5px;min-height:23px;padding:2px 8px;
   border:1px solid var(--dn-line-strong);border-left:4px solid var(--dn-steel);
-  border-radius:2px;background:transparent;
+  border-radius:var(--shape-1);background:transparent;
   font-family:var(--type-mono);font-size:var(--text-label);letter-spacing:.04em;line-height:1.4;color:var(--dn-ink);
   white-space:nowrap;
 }
