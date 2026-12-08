@@ -20,7 +20,7 @@
 | --- | --- | --- | --- | --- |
 | 工具（Tool） | `name`、`displayName`、`kicker`、`tagline`、`facts[]`、序号 | 在 `pluginRegistry` 中注册；在 rail 中按注册顺序排列；选中工具决定 stage 中的 panel；每个工具通过 `data-tool` 给出 `--tool-accent` | 点击、键盘 Enter/Space 切换；切换后恢复该工具上一次的 `scrollTop` | 桌面 `84px` rail；`≤980px` 为 `68px`；`≤640px` 变为 `64px` 底栏。选中项用 `3px`（移动端 `2px`）实色偏移，不使用发光 |
 | 文献库（Paper library） | `papers[]`、`loading`、`actionError`、`selectedKey`、`interests[]`、检索草稿 | 属于 Paper Tracker；列表与阅读器在同一个 `section`；`selectedKey` 决定阅读器内容 | 刷新订阅、按关键词搜索、找研究空白、看引用关系、选择论文 | 宽屏 `minmax(280px,360px) / minmax(0,1fr)`，间距 `30px`；`≤980px` 单列；阅读层 `inset: 54px 0 64px` |
-| 论文条目（Paper reference） | 题名、作者、年份/ venue / 发布时间、被引、DOI、摘要；列表序号；是否当前项 | 是列表中的 `listitem`；按钮写入 `selectedKey`；当前项与阅读器联动 | 点击或 Enter 打开；hover 改变表面；选中项保留阅读位置 | 编号列 `23px` + 文本列；题名 `13px`，元信息 `9px` 等宽；底边 `1px`；选中态用 `inset 4px` 实色 accent，不改变字号 |
+| 论文条目（Paper reference） | 题名、作者、年份/ venue / 发布时间、被引、DOI、摘要；列表序号；是否当前项 | 是列表中的 `listitem`；按钮写入 `selectedKey`；当前项与阅读器联动 | 点击或 Enter 打开；hover 改变表面；选中项保留阅读位置 | 编号列 `23px` + 文本列；题名 `13px`，元信息 `11px`（`--text-label`）等宽；底边 `1px`；选中态用 `inset 4px` 实色 accent，不改变字号 |
 | 阅读器（Reader） | 当前论文题名、作者、年份、venue、时间、摘要、本地摘要、动作 | `article` 由 `#paper-reader-title` 标记；宽屏与列表并排，窄屏是覆盖整个工作区的 detail layer | 打开原文、用本地模型摘要、返回列表；窄屏按 Escape 关闭 | 宽屏左侧 `1.5px` 分隔线并 sticky；正文 `16px/1.9`，最大 `68ch`；窄屏 fixed，顶部让出 `54px`，底部让出 `64px` |
 | 关键词（Interest） | 关键词文本；是否可移除 | 决定订阅抓取范围；保存到后端后成为 `interests[]` 的一项 | Enter 或“添加”写入；点击标签移除；失败时回滚到旧数组 | 标签最小高度 `27px`、`1px` 边线、petal 形状；输入框最小高度 `40px`、`1.5px` 边线 |
 | 检索（Query） | 草稿、是否展开、请求状态 | 展开在文献库动作栏下方；结果替换 `papers[]`；空结果进入空态 | Enter 或“搜索”提交；可收起 | 输入 `40px` + petal 形状；按钮 `40px`、`1.5px` 墨色边线、实色硬偏移 |
