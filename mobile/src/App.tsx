@@ -15,8 +15,7 @@ type Phase = 'searching' | 'offline' | 'ready';
 /**
  * 研墨移动端伴生应用 —— 局域网内配对桌面端并显示连接状态。
  *
- * 界面遵循 DNDL 2.0：消费 --sys-* 角色、--type-* 字体与 --motion-* 运动 token，
- * 状态以「形状 + 文字」表达而非仅靠颜色；移动端保持独立的单列构图。
+ * 界面遵循 DNDL 3.0：单列构图，状态以「形状 + 文字」表达，不只靠颜色。
  */
 export const MobileApp: React.FC = () => {
   const [phase, setPhase] = useState<Phase>('searching');
@@ -96,7 +95,9 @@ export const MobileApp: React.FC = () => {
       setConnectedIp(manualIp);
       setPhase('ready');
     } catch (e) {
-      setPairError((e as Error).message);
+      const message =
+        e instanceof TypeError ? '无法连接桌面端，请检查 IP 与局域网' : (e as Error).message;
+      setPairError(message);
     } finally {
       setBusy(false);
     }
@@ -118,141 +119,160 @@ export const MobileApp: React.FC = () => {
         ? '已连接'
         : '尚未连接';
 
+  const phaseTone =
+    phase === 'ready'
+      ? 'd3-status--success'
+      : phase === 'searching'
+        ? 'd3-status--warning'
+        : 'd3-status--danger';
+
   return (
-    <div className="screen">
-      <a className="skip" href="#mobile-main">
+    <div className="m-shell">
+      <a className="d3-skip-link" href="#main">
         跳到主要内容
       </a>
 
-      <header className="brand-field">
-        <div className="brand-head">
-          <span className="d-mark" aria-hidden="true">
-            <i />
-          </span>
-          <p className="kicker">YANMO · MOBILE</p>
-          <span className="brand-index" aria-hidden="true">
-            02
-          </span>
-        </div>
-        <h1>研墨</h1>
-        <p className="brand-sub">手机与桌面端在同一局域网内配对连接。</p>
-        <dl className="brand-meta">
-          <div>
-            <dt>LINK</dt>
-            <dd>LAN / {BACKEND_PORT}</dd>
-          </div>
-          <div>
-            <dt>MODE</dt>
-            <dd>REMOTE</dd>
-          </div>
-        </dl>
+      <header className="m-top">
+        <span className="m-top__brand">
+          研墨 <span>YANMO · MOBILE / 02</span>
+        </span>
+        <span className={'d3-status ' + phaseTone + ' m-top__status'} role="status" aria-live="polite">
+          {statusText}
+        </span>
+        <button
+          type="button"
+          className="d3-btn d3-btn--ghost d3-btn--sm d3-btn--icon"
+          data-theme-toggle
+          aria-label="切换主题"
+          title="切换纸面 / 终端"
+        >
+          ◐
+        </button>
       </header>
 
-      <main className="panel" id="mobile-main" tabIndex={-1}>
-        <div className="panel-head">
-          <div>
-            <p className="eyebrow">PAIRING / 01</p>
-            <h2>{phase === 'ready' ? '已连接桌面端' : '连接桌面端'}</h2>
+      <main className="m-main" id="main" tabIndex={-1}>
+        <section className="m-hero" aria-labelledby="m-title">
+          <p className="d3-kicker">YANMO · MOBILE / 02</p>
+          <h1 className="m-title" id="m-title">
+            研墨
+          </h1>
+          <p className="m-lede">手机与桌面端在同一局域网内配对连接。</p>
+          <dl className="m-facts">
+            <div>
+              <dt className="d3-mono">LINK</dt>
+              <dd>LAN / {BACKEND_PORT}</dd>
+            </div>
+            <div>
+              <dt className="d3-mono">MODE</dt>
+              <dd>REMOTE</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section className="d3-panel m-panel" aria-labelledby="pair-title">
+          <div className="d3-panel__head">
+            <div>
+              <p className="d3-kicker">PAIRING / 01</p>
+              <h2 className="d3-panel__title" id="pair-title">
+                {phase === 'ready' ? '已连接桌面端' : '连接桌面端'}
+              </h2>
+            </div>
           </div>
-          <p className={`status status--${phase}`} role="status" aria-live="polite">
-            {statusText}
-          </p>
-        </div>
 
-        {phase === 'ready' ? (
-          <>
-            <section className="connected-block" aria-labelledby="connected-title">
-              <p className="label">CONNECTED / 已连接桌面端</p>
-              <p className="addr" id="connected-title">
-                {connectedIp}:{BACKEND_PORT}
-              </p>
-            </section>
-            <ul className="facts">
-              <li>
-                <span className="k">连接方式</span>
-                <span>局域网直连</span>
-              </li>
-              <li>
-                <span className="k">端口</span>
-                <span>{BACKEND_PORT}</span>
-              </li>
-              <li>
-                <span className="k">凭据</span>
-                <span>保存在本机 WebView</span>
-              </li>
-            </ul>
-            <button
-              type="button"
-              className="btn btn--quiet"
-              onClick={handleDisconnect}
-              onPointerDown={pressButton}
-            >
-              断开并重新配对
-            </button>
-          </>
-        ) : (
-          <section className="pair-card" aria-labelledby="pair-title">
-            <div className="card-head">
-              <span className="card-index" aria-hidden="true">
-                01
-              </span>
-              <div>
-                <h3 id="pair-title">桌面端配对</h3>
-                <p>在桌面端「设置 → 移动端配对」生成 6 位配对码。</p>
+          <div className="d3-panel__body">
+            {phase === 'ready' ? (
+              <>
+                <section className="m-connected" aria-labelledby="connected-title">
+                  <p className="d3-kicker">CONNECTED / 已连接桌面端</p>
+                  <p className="m-addr" id="connected-title">
+                    {connectedIp}:{BACKEND_PORT}
+                  </p>
+                </section>
+                <dl className="m-list">
+                  <div>
+                    <dt>连接方式</dt>
+                    <dd>局域网直连</dd>
+                  </div>
+                  <div>
+                    <dt>端口</dt>
+                    <dd className="d3-mono">{BACKEND_PORT}</dd>
+                  </div>
+                  <div>
+                    <dt>凭据</dt>
+                    <dd>保存在本机 WebView</dd>
+                  </div>
+                </dl>
+                <button
+                  type="button"
+                  className="d3-btn d3-btn--outline d3-btn--block"
+                  onClick={handleDisconnect}
+                  onPointerDown={pressButton}
+                >
+                  断开并重新配对
+                </button>
+              </>
+            ) : (
+              <div className="m-pair">
+                <p className="m-hint">
+                  在桌面端「设置 → 移动端配对」生成 6 位配对码。手机与电脑需处于同一局域网；
+                  自动发现失败时，手动填写桌面端 IP。
+                </p>
+
+                <label className="d3-field" htmlFor="ip">
+                  <span className="d3-label">桌面端 IP</span>
+                  <input
+                    id="ip"
+                    className="d3-input"
+                    inputMode="decimal"
+                    autoComplete="off"
+                    autoCapitalize="off"
+                    spellCheck={false}
+                    placeholder="192.168.1.5"
+                    value={manualIp}
+                    onChange={(e) => setManualIp(e.target.value)}
+                  />
+                </label>
+
+                <label className="d3-field" htmlFor="code">
+                  <span className="d3-label">6 位配对码</span>
+                  <input
+                    id="code"
+                    className="d3-input m-code"
+                    inputMode="numeric"
+                    autoComplete="one-time-code"
+                    maxLength={6}
+                    placeholder="000000"
+                    value={pairCode}
+                    onChange={(e) => setPairCode(e.target.value.replace(/[^0-9]/g, ''))}
+                  />
+                </label>
+
+                {pairError && (
+                  <p className="m-pair__error" role="alert">
+                    {pairError}
+                  </p>
+                )}
+
+                <button
+                  type="button"
+                  className="d3-btn d3-btn--primary d3-btn--block"
+                  onClick={handlePair}
+                  onPointerDown={pressButton}
+                  disabled={busy || !manualIp || pairCode.length !== 6}
+                >
+                  {busy ? '正在连接…' : '连接'}
+                </button>
               </div>
-            </div>
-
-            <p className="hint">
-              手机与电脑需处于同一局域网。自动发现失败时，手动填写桌面端 IP。
-            </p>
-
-            <div className="field">
-              <label htmlFor="ip">桌面端 IP</label>
-              <input
-                id="ip"
-                inputMode="decimal"
-                autoComplete="off"
-                autoCapitalize="off"
-                spellCheck={false}
-                placeholder="192.168.1.5"
-                value={manualIp}
-                onChange={(e) => setManualIp(e.target.value)}
-              />
-            </div>
-
-            <div className="field">
-              <label htmlFor="code">6 位配对码</label>
-              <input
-                id="code"
-                className="code"
-                inputMode="numeric"
-                autoComplete="one-time-code"
-                maxLength={6}
-                placeholder="000000"
-                value={pairCode}
-                onChange={(e) => setPairCode(e.target.value.replace(/\D/g, ''))}
-              />
-            </div>
-
-            {pairError && (
-              <p className="error" role="alert">
-                {pairError}
-              </p>
             )}
+          </div>
 
-            <button
-              type="button"
-              className="btn"
-              onClick={handlePair}
-              onPointerDown={pressButton}
-              disabled={busy || !manualIp || pairCode.length !== 6}
-            >
-              {busy ? '正在连接…' : '连接'}
-            </button>
-          </section>
-        )}
+          <div className="d3-panel__foot">
+            <span className="d3-mono">LOCAL NETWORK ONLY</span>
+            <span>凭据保存在本机 WebView</span>
+          </div>
+        </section>
 
-        <p className="foot">LOCAL NETWORK ONLY · 凭据保存在本机 WebView</p>
+        <p className="m-foot">YTTERBIA · 本地优先 · 不向第三方发送配对信息</p>
       </main>
     </div>
   );

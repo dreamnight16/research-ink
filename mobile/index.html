@@ -1,16 +1,18 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="paper">
   <head>
     <meta charset="utf-8" />
     <!-- viewport-fit=cover：配合下方 env(safe-area-inset-*) 处理刘海屏 -->
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>研墨 · 移动端</title>
-    <!-- DNDL 2.0.1：与 Web 共用同一份上游资产，不再加载 1.0 的 tokens/materials/motion。 -->
-    <link rel="stylesheet" href="/vendor/dndl/dndl.css" />
-    <script src="/vendor/dndl/dndl.js" defer></script>
+    <!-- DNDL 3.0：tokens + 组件 + 交互层逐字节复制自 dreamnight-design。 -->
+    <link rel="stylesheet" href="/vendor/dndl3/tokens.css" />
+    <link rel="stylesheet" href="/vendor/dndl3/dndl.css" />
+    <script src="/vendor/dndl3/js/dndl.js" defer></script>
   </head>
-  <body data-product="lab" data-expression="functional">
+  <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

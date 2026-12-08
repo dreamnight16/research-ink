@@ -15,26 +15,21 @@
 
 ## 介面
 
-![研墨追新論文：1440×900 下的論文庫與專注閱讀器](docs/screenshots/dndl/library-reader-1440.png)
+![研墨工作台：DNDL 3.0 paper 主題，1440×900](docs/screenshots/dndl/workbench-1440-paper.png)
 
-*本機後端已載入 8 篇論文。桌面寬度下左側 84px 工具導軌負責切換工具，論文庫和閱讀器在同一頁並排；截圖為目前建置在 1440×900 的實際執行畫面。*
+*DNDL 3.0 工作台外殼下的「讀懂導師」頁，1440×900，截取自目前 Vite 建置。截圖環境無法啟動本機後端，因此頂欄顯示真實的「本機後端未連線」，各工具面板保留空狀態。*
 
-| 手機論文列表（390×844） | 手機閱讀器（390×844） |
+| terminal 主題（1440×900） | 窄螢幕工作台（390×844） |
 | --- | --- |
-| <img src="docs/screenshots/dndl/library-390.png" alt="390 像素寬下的論文庫" width="300"> | <img src="docs/screenshots/dndl/reader-390.png" alt="390 像素寬下的專注閱讀器" width="300"> |
-| 單列清單，底部是工具導軌。 | 點選論文後閱讀器覆蓋工作區；返回按鈕或 Escape 關閉。 |
+| <img src="docs/screenshots/dndl/workbench-1440-terminal.png" alt="1440 像素寬下的 terminal 主題工作台" width="620"> | <img src="docs/screenshots/dndl/workbench-390-paper.png" alt="390 像素寬下的工作台" width="300"> |
+| 同一外殼與 token，切換為 terminal 配色。 | 640px 以下工具導軌變為固定底欄，頁面收為單列。 |
 
-| 空搜尋結果（390×844） | 後端無法連線（1440×900） |
-| --- | --- |
-| <img src="docs/screenshots/dndl/empty-390.png" alt="390 像素寬下的空搜尋結果" width="300"> | <img src="docs/screenshots/dndl/failure-1440.png" alt="1440 像素寬下的後端無法連線狀態" width="620"> |
-| 沒有符合結果時顯示明確空狀態，不產生佔位論文。 | 後端停止時頁面直接說明讀取失敗，不顯示成「沒有論文」。 |
-
-| 行動端配對（390×844） | 已連線（390×844） | 配對失敗（390×844） |
+| 行動端探索（390×844） | 行動端配對（390×844） | 配對失敗（390×844） |
 | --- | --- | --- |
-| <img src="docs/screenshots/dndl/mobile-pair-390.png" alt="390 像素寬下的行動端配對頁" width="240"> | <img src="docs/screenshots/dndl/mobile-connected-390.png" alt="390 像素寬下的已連線行動殼" width="240"> | <img src="docs/screenshots/dndl/mobile-error-390.png" alt="390 像素寬下的配對失敗" width="240"> |
-| Capacitor 行動殼自動探索桌面端，失敗時可手動填寫 IP，再輸入 6 位配對碼。 | 用本機後端真實產生的一次性配對碼換取 token；頁面顯示已連線位址和憑據儲存位置。 | 錯誤或過期的配對碼顯示為配對失敗，不偽裝成連線成功。 |
+| <img src="docs/screenshots/dndl/mobile-searching-390.png" alt="390 像素寬下行動端正在搜尋區域網路" width="240"> | <img src="docs/screenshots/dndl/mobile-pair-390.png" alt="390 像素寬下的行動端配對表單" width="240"> | <img src="docs/screenshots/dndl/mobile-error-390.png" alt="390 像素寬下的配對失敗" width="240"> |
+| Capacitor 行動殼掃描區域網路並顯示進度，而不是先給一個空表單。 | 自動探索不可用時，可手動填寫桌面端 IP 與 6 位配對碼。 | 桌面端無法連線時就地回報錯誤，行動殼保持未連線。 |
 
-Web 工作台依 DNDL 2.0 實作：84px 工具導軌、62px 頂欄、1.5px 邊線、實色硬偏移，以及共用的運動 token。Capacitor 行動殼在獨立的單列構圖中沿用同一套 token 角色與材質規則。物件表、token 角色、完整截圖清單和驗證指令見 [docs/dndl-2.0.md](docs/dndl-2.0.md)。
+Web 工作台依 DNDL 3.0（Precision Paper）實作：56px 工具導軌、56px 頂欄、直角、四種字型角色、28/32/40/48 控制項高度。Capacitor 行動殼在獨立的單列構圖中沿用同一套 token 角色。固定層雜湊、偏離項與未驗證邊界見 [docs/DNDL-DECISIONS.md](docs/DNDL-DECISIONS.md)。
 
 ---
 
@@ -138,7 +133,7 @@ npm run preview -- --port 5174
 
 ## 功能
 
-左側 84px 工具導軌中的六個工具（對話按需開啟）：讀懂導師、追新論文、審專案、驗公式、寫論文、專案實驗室。
+左側 56px 工具導軌中的六個工具（對話按需開啟）：讀懂導師、追新論文、審專案、驗公式、寫論文、專案實驗室。
 
 ### 讀懂導師
 
@@ -206,7 +201,7 @@ npm run preview -- --port 5174
 | 後端 | Python, FastAPI, SQLite, ChromaDB, SymPy, SciPy |
 | 前端 | React 18, TypeScript, Vite, KaTeX |
 | 桌面殼 | Tauri (Rust) |
-| 字型 | DNDL 2.0 內建：Dela Gothic One、M PLUS Rounded 1c、Noto Sans SC/JP、Zen Maru Gothic、等寬字型 |
+| 字型 | DNDL 3.0 內建：Noto Serif SC（標題）、Noto Sans SC（正文/控制項）、Oswald（窄體數字）、IBM Plex Mono（等寬） |
 
 ## 相關專案
 

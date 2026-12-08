@@ -1,5 +1,7 @@
 # DNDL 2.0 迁移：研墨文献工作台
 
+> 归档说明：本文记录 task-41 的 DNDL 2.0 迁移，保留作历史依据。DNDL 3.0 迁移（task-5）已删除 2.0 固定层、旧字体和第 4 节列出的 2.0 截图，下文图片链接不再指向现存文件；当前界面与截图见根目录四语 README 的 Interface 段和 `docs/DNDL-DECISIONS.md`。
+
 本文记录 research-ink 的 Web 前端与移动壳在 task-41 中的 DNDL 2.0 迁移范围、对象映射、token 用法和可复核证据。迁移依据是 dreamnight-design 仓库 main 分支的 DNDL 2.0.0（commit `72b8eb4a225e8e2cc59f461e0d6829f18d0e1233`）；随后 vendored 资产同步到 DNDL 2.0.1（commit `e5327c9e7269f5fb16ae675ff42e0a8265836752`），当前来源以 `frontend/public/vendor/dndl/VERSION` 与 `mobile/public/vendor/dndl/VERSION` 为准，两份副本路径与文件一致。
 
 ## 1. 范围与约束

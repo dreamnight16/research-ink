@@ -15,26 +15,21 @@
 
 ## インターフェース
 
-![ResearchInk の論文トラッカー（1440×900）: 論文ライブラリと集中読書ペイン](docs/screenshots/dndl/library-reader-1440.png)
+![ResearchInk ワークベンチ（DNDL 3.0 paper テーマ、1440×900）](docs/screenshots/dndl/workbench-1440-paper.png)
 
-*ローカルバックエンドから 8 件の論文を読み込んだ状態。デスクトップ幅では左の 84px ツールレールでツールを切り替え、論文ライブラリとリーダーが同じページに並びます。現在のビルドを 1440×900 で実行した画面です。*
+*DNDL 3.0 のワークベンチシェルで表示したアドバイザー・デコーダー（1440×900）。現在の Vite ビルドから撮影しました。撮影環境ではローカルバックエンドを起動できなかったため、トップバーには実際の「ローカルバックエンド未接続」が表示され、各ツールパネルは空状態のままです。*
 
-| モバイルの論文一覧（390×844） | モバイルのリーダー（390×844） |
+| terminal テーマ（1440×900） | 狭い画面のワークベンチ（390×844） |
 | --- | --- |
-| <img src="docs/screenshots/dndl/library-390.png" alt="幅 390px の論文一覧" width="300"> | <img src="docs/screenshots/dndl/reader-390.png" alt="幅 390px の集中読書ペイン" width="300"> |
-| 1 列の一覧で、下部がツールレールです。 | 論文を選ぶとリーダーがワークスペース全体を覆います。戻るボタンまたは Escape で閉じます。 |
+| <img src="docs/screenshots/dndl/workbench-1440-terminal.png" alt="幅 1440px の terminal テーマのワークベンチ" width="620"> | <img src="docs/screenshots/dndl/workbench-390-paper.png" alt="幅 390px のワークベンチ" width="300"> |
+| 同じシェルとトークンで terminal 配色に切り替えた状態。 | 640px 以下ではツールレールが固定の下部バーになり、ページは 1 列になります。 |
 
-| 検索結果なし（390×844） | バックエンドに接続できない状態（1440×900） |
-| --- | --- |
-| <img src="docs/screenshots/dndl/empty-390.png" alt="幅 390px の検索結果なし" width="300"> | <img src="docs/screenshots/dndl/failure-1440.png" alt="幅 1440px のバックエンド未接続状態" width="620"> |
-| 一致する結果がない場合は明示的な空状態を表示し、プレースホルダーの論文は作りません。 | バックエンド停止時は読み取り失敗を明示し、「論文がない」とは表示しません。 |
-
-| モバイルのペアリング（390×844） | 接続済み（390×844） | ペアリング失敗（390×844） |
+| モバイルの探索（390×844） | モバイルのペアリング（390×844） | ペアリング失敗（390×844） |
 | --- | --- | --- |
-| <img src="docs/screenshots/dndl/mobile-pair-390.png" alt="幅 390px のモバイルペアリング画面" width="240"> | <img src="docs/screenshots/dndl/mobile-connected-390.png" alt="幅 390px の接続済みモバイルシェル" width="240"> | <img src="docs/screenshots/dndl/mobile-error-390.png" alt="幅 390px のペアリング失敗" width="240"> |
-| Capacitor シェルはデスクトップを自動検出し、失敗時は IP を手入力して 6 桁のコードを送ります。 | ローカルバックエンドで実際に発行したワンタイムコードを token に交換し、接続先と認証情報の保存場所を表示します。 | 誤ったコードや期限切れコードはペアリング失敗として表示し、接続成功には見せません。 |
+| <img src="docs/screenshots/dndl/mobile-searching-390.png" alt="幅 390px で LAN を探索中のモバイルシェル" width="240"> | <img src="docs/screenshots/dndl/mobile-pair-390.png" alt="幅 390px のモバイルペアリングフォーム" width="240"> | <img src="docs/screenshots/dndl/mobile-error-390.png" alt="幅 390px のペアリング失敗" width="240"> |
+| Capacitor シェルは LAN を探索して進捗を表示します。空のフォームを先に出しません。 | 自動検出が使えない場合は、デスクトップの IP と 6 桁のコードを手入力できます。 | デスクトップに到達できない場合はその場でエラーを表示し、シェルは未接続のままです。 |
 
-Web ワークベンチは DNDL 2.0 に従います。84px のツールレール、62px のトップバー、1.5px の境界線、実色のハードシャドウ、共有モーショントークンを使用しています。Capacitor モバイルシェルは独自の 1 列構成で同じトークンロールとマテリアル規則を使います。オブジェクト表、トークンの役割、スクリーンショット一覧、検証コマンドは [docs/dndl-2.0.md](docs/dndl-2.0.md) にあります。
+Web ワークベンチは DNDL 3.0（Precision Paper）に従います。56 px のツールレール、56 px のトップバー、直角、4 つの書体ロール、28/32/40/48 px のコントロール高を使用します。Capacitor モバイルシェルは独自の 1 列構成で同じトークンロールを使います。固定層のハッシュ、逸脱、未検証の境界は [docs/DNDL-DECISIONS.md](docs/DNDL-DECISIONS.md) にあります。
 
 ---
 
@@ -138,7 +133,7 @@ npm run preview -- --port 5174
 
 ## 機能
 
-左側の 84px ツールレールに 6 つのツール（チャットは必要なときに開く）：指導教員を読む、最新論文を追跡、プロジェクト審査、数式検証、論文執筆、プロジェクトラボ。
+左側の 56px ツールレールに 6 つのツール（チャットは必要なときに開く）：指導教員を読む、最新論文を追跡、プロジェクト審査、数式検証、論文執筆、プロジェクトラボ。
 
 ### 指導教員を読む
 
@@ -206,7 +201,7 @@ SQLite でプロジェクト → 実験を構造化して記録します。保�
 | バックエンド | Python, FastAPI, SQLite, ChromaDB, SymPy, SciPy |
 | フロントエンド | React 18, TypeScript, Vite, KaTeX |
 | デスクトップシェル | Tauri (Rust) |
-| フォント | DNDL 2.0 同梱：Dela Gothic One、M PLUS Rounded 1c、Noto Sans SC/JP、Zen Maru Gothic、等幅フォント |
+| フォント | DNDL 3.0 同梱：Noto Serif SC（見出し）、Noto Sans SC（本文/コントロール）、Oswald（細幅数字）、IBM Plex Mono（等幅） |
 
 ## 関連プロジェクト
 

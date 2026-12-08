@@ -1,5 +1,5 @@
 /**
- * DNDL 2.0 runtime is loaded from /vendor/dndl/dndl.js as a deferred classic script.
+ * DNDL 3.0 runtime is loaded from /vendor/dndl3/js/dndl.js as a deferred classic script.
  * It is optional in tests and in non-browser environments, so every call is guarded.
  */
 interface DndlMotionApi {

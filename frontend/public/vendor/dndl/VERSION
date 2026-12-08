@@ -1,5 +1,0 @@
-DNDL 2.0.1
-source: https://github.com/dreamnight16/dreamnight-design
-commit: e5327c9e7269f5fb16ae675ff42e0a8265836752
-vendored: frontend/public/vendor/dndl/ and mobile/public/vendor/dndl/ (dndl.css + dndl.js), shared fonts under frontend/public/vendor/assets/fonts and mobile/public/vendor/assets/fonts
-license: MIT (see LICENSE)

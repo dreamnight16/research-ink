@@ -67,57 +67,38 @@ export const Workbench: React.FC = () => {
   const healthText = HEALTH_TEXT[health];
 
   return (
-    <div className="ink-shell d-shell" data-tool={tool?.name}>
-      <aside className="ink-rail d-rail" aria-label="工作台导航">
-        <a className="ink-brand" href="#ink-main" aria-label="研墨 ResearchInk">
-          <span className="ink-brand__mark" aria-hidden="true">研</span>
-          <span className="ink-brand__name">研墨</span>
-        </a>
+    <div className="d3-app" data-tool={tool?.name}>
+      <a className="d3-skip-link" href="#main">跳到主要内容</a>
 
-        <ToolNav tools={tools} active={activeTool} onSelect={setActiveTool} />
-
-        <div className="ink-rail__foot">
-          <span className="ink-rail__stamp">LOCAL</span>
-          <button
-            type="button"
-            className="ink-rail__settings"
-            aria-haspopup="dialog"
-            aria-expanded={settingsOpen}
-            onClick={() => setSettingsOpen(true)}
-            title="打开设置"
-          >
-            设置
-          </button>
-        </div>
+      <aside className="d3-rail" aria-label="工作台导航">
+        <span className="d3-rail__mark" aria-hidden="true">研</span>
+        <span className="d3-rail__label">研墨 · RESEARCHINK</span>
+        <ToolNav tools={tools} active={activeTool} onSelect={setActiveTool} variant="rail" />
+        <span className="d3-rail__status" role="img" aria-label="本地运行" title="本地运行" />
       </aside>
 
-      <div className="ink-frame">
-        <header className="ink-bar d-top">
-          <div className="ink-crumb">
-            <b>研墨</b>
-            <span aria-hidden="true">/</span>
-            <span>研究台</span>
-            <span aria-hidden="true">/</span>
-            <b>{tool?.displayName ?? '未选择'}</b>
-          </div>
-          <span className="ink-bar__spacer" />
-          <span className="ink-note ink-note--sm ink-greeting">{greeting}</span>
+      <div className="d3-frame ink-frame">
+        <header className="d3-topbar">
+          <a className="d3-topbar__brand" href="#main">
+            研墨 <span>RESEARCHINK · LOCAL WORKBENCH</span>
+          </a>
+
+          <ToolNav tools={tools} active={activeTool} onSelect={setActiveTool} variant="bar" />
+
+          <span className="d3-topbar__spacer" />
+
+          <span className="d3-topbar__meta">{greeting}</span>
           <button
             type="button"
-            className="ink-health"
-            data-state={health}
+            className="d3-btn d3-btn--ghost d3-btn--sm"
             onClick={checkHealth}
-            title="重新检测本地后端"
+            title={`重新检测本地后端 · ${healthText.detail}`}
           >
-            <span className="ink-health__dot" aria-hidden="true" />
-            <span className="ink-health__text">
-              <strong>{healthText.label}</strong>
-              <span className="ink-health__detail"> · {healthText.detail}</span>
-            </span>
+            <span className={`d3-status d3-status--${health === 'ok' ? 'success' : health === 'down' ? 'danger' : 'warning'}`}>{healthText.label}</span>
           </button>
           <button
             type="button"
-            className="ink-btn ink-btn--ghost ink-btn--sm ink-chat-toggle"
+            className="d3-btn d3-btn--ghost d3-btn--sm"
             aria-controls="ink-chat"
             aria-expanded={chatOpen}
             onClick={() => setChatOpen((value) => !value)}
@@ -126,30 +107,32 @@ export const Workbench: React.FC = () => {
           </button>
           <button
             type="button"
-            className="ink-btn ink-btn--ghost ink-btn--sm ink-settings-toggle"
+            className="d3-btn d3-btn--ghost d3-btn--sm"
             aria-haspopup="dialog"
             aria-expanded={settingsOpen}
             onClick={() => setSettingsOpen(true)}
           >
             设置
           </button>
+          <button
+            type="button"
+            className="d3-btn d3-btn--ghost d3-btn--sm d3-btn--icon"
+            data-theme-toggle
+            data-theme-label="切换主题"
+            aria-label="切换主题"
+            title="切换纸面 / 终端"
+          >
+            ◐
+          </button>
         </header>
 
-        <main
-          className="ink-stage d-main"
-          id="ink-main"
-          data-tool={tool?.name}
-          ref={stageRef}
-          onScroll={rememberScroll}
-        >
-          <div className="ink-page">
+        <main className="ink-stage" id="main" ref={stageRef} onScroll={rememberScroll}>
+          <div className="d3-page">
             {tool && (
-              <section className="ink-hero d-head" aria-labelledby="tool-title">
+              <section className="ink-hero" aria-labelledby="tool-title">
                 <div>
-                  <p className="ink-kicker d-kicker">{tool.kicker}</p>
-                  <h1 className="ink-h1 d-title" id="tool-title">
-                    {tool.displayName}
-                  </h1>
+                  <p className="ink-kicker">{tool.kicker}</p>
+                  <h1 className="ink-h1" id="tool-title">{tool.displayName}</h1>
                   <p className="ink-hero__desc">{tool.tagline}</p>
                 </div>
                 <div className="ink-hero__side">

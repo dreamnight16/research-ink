@@ -17,26 +17,21 @@ Ships as a Tauri desktop app and a local web UI. Windows, Linux, and macOS are t
 
 ## Interface
 
-![ResearchInk Paper Tracker at 1440×900: paper library and focused reading pane](docs/screenshots/dndl/library-reader-1440.png)
+![ResearchInk workbench at 1440×900 in the DNDL 3.0 paper theme](docs/screenshots/dndl/workbench-1440-paper.png)
 
-*Paper Tracker with eight papers loaded from the local backend. At desktop width the 84px tool rail switches tools, and the library and reader share one page. Captured from this build at 1440×900.*
+*The advisor decoder in the DNDL 3.0 workbench shell at 1440×900, captured from the current Vite build. The local backend was unavailable in the capture environment, so the top bar reports the real "backend not connected" state and every tool panel keeps its empty state.*
 
-| Mobile paper list (390×844) | Mobile reader (390×844) |
+| Terminal theme (1440×900) | Narrow workspace (390×844) |
 | --- | --- |
-| <img src="docs/screenshots/dndl/library-390.png" alt="Paper Tracker library at 390px wide" width="300"> | <img src="docs/screenshots/dndl/reader-390.png" alt="Focused reader at 390px wide" width="300"> |
-| One column, with the tool rail along the bottom. | Selecting a paper opens the reader over the workspace; Back or Escape closes it. |
+| <img src="docs/screenshots/dndl/workbench-1440-terminal.png" alt="Workbench in the terminal theme at 1440px wide" width="620"> | <img src="docs/screenshots/dndl/workbench-390-paper.png" alt="Workbench at 390px wide" width="300"> |
+| The same shell and tokens with the terminal palette. | Below 640 px the tool rail becomes a fixed bottom bar and the page collapses to one column. |
 
-| Empty search result (390×844) | Backend unreachable (1440×900) |
-| --- | --- |
-| <img src="docs/screenshots/dndl/empty-390.png" alt="Empty search result at 390px wide" width="300"> | <img src="docs/screenshots/dndl/failure-1440.png" alt="Backend unreachable state at 1440px wide" width="620"> |
-| A query with no matches gets an explicit empty state, not placeholder papers. | With the backend stopped, the page names the read failure instead of showing an empty library. |
-
-| Mobile pairing (390×844) | Connected (390×844) | Pairing error (390×844) |
+| Mobile discovery (390×844) | Mobile pairing (390×844) | Pairing failure (390×844) |
 | --- | --- | --- |
-| <img src="docs/screenshots/dndl/mobile-pair-390.png" alt="Mobile pairing screen at 390px wide" width="240"> | <img src="docs/screenshots/dndl/mobile-connected-390.png" alt="Connected mobile shell at 390px wide" width="240"> | <img src="docs/screenshots/dndl/mobile-error-390.png" alt="Pairing error at 390px wide" width="240"> |
-| The Capacitor shell finds the desktop or accepts a manual IP, then asks for a 6-digit code. | A real one-time code from the local backend is exchanged for a token; the address and credential location are shown. | A wrong or expired code is reported as a pairing failure, not as a connection. |
+| <img src="docs/screenshots/dndl/mobile-searching-390.png" alt="Mobile shell searching the LAN at 390px wide" width="240"> | <img src="docs/screenshots/dndl/mobile-pair-390.png" alt="Mobile pairing form at 390px wide" width="240"> | <img src="docs/screenshots/dndl/mobile-error-390.png" alt="Pairing failure at 390px wide" width="240"> |
+| The Capacitor shell probes the LAN and reports progress instead of showing a blank form. | With auto-discovery unavailable, a desktop IP and the 6-digit code can be submitted by hand. | An unreachable desktop is reported in place, and the shell stays disconnected. |
 
-The Web workbench follows DNDL 2.0: an 84px tool rail, a 62px top bar, 1.5px edges, solid hard shadows, and transitions built on the shared motion tokens. The Capacitor mobile shell reuses the same token roles and material rules in its own single-column composition. The object table, token roles, full screenshot set, and verification commands are in [docs/dndl-2.0.md](docs/dndl-2.0.md).
+The Web workbench follows DNDL 3.0 (Precision Paper): a 56 px tool rail, a 56 px top bar, square corners, four font roles, and 28/32/40/48 px controls. The Capacitor mobile shell reuses the same token roles in its own single-column composition. Fixed-layer hashes, deviations, and unverified boundaries are in [docs/DNDL-DECISIONS.md](docs/DNDL-DECISIONS.md).
 
 ---
 
@@ -140,7 +135,7 @@ npm run preview -- --port 5174
 
 ## Features
 
-Six tools in the 84px left rail (+ a chat panel on demand): Advisor Decoder, Paper Tracker, Project Reviewer, Formula Validator, Thesis Writer, Project Lab.
+Six tools in the 56px left rail (+ a chat panel on demand): Advisor Decoder, Paper Tracker, Project Reviewer, Formula Validator, Thesis Writer, Project Lab.
 
 ### Advisor Decoder
 
@@ -208,7 +203,7 @@ Default: all operations use local Ollama. Cloud API keys are optional — if you
 | Backend | Python, FastAPI, SQLite, ChromaDB, SymPy, SciPy |
 | Frontend | React 18, TypeScript, Vite, KaTeX |
 | Desktop Shell | Tauri (Rust) |
-| Fonts | DNDL 2.0 bundled: Dela Gothic One, M PLUS Rounded 1c, Noto Sans SC/JP, Zen Maru Gothic, mono |
+| Fonts | DNDL 3.0 bundled: Noto Serif SC (display), Noto Sans SC (sans), Oswald (narrow numerals), IBM Plex Mono (mono) |
 
 ## Related
 

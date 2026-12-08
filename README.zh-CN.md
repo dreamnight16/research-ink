@@ -15,26 +15,21 @@
 
 ## 界面
 
-![研墨追新论文：1440×900 下的论文库与专注阅读器](docs/screenshots/dndl/library-reader-1440.png)
+![研墨工作台：DNDL 3.0 paper 主题，1440×900](docs/screenshots/dndl/workbench-1440-paper.png)
 
-*本机后端已加载 8 篇论文。桌面宽度下左侧 84px 工具导轨负责切换工具，论文库和阅读器在同一页并排；截图为当前构建在 1440×900 的实际运行画面。*
+*DNDL 3.0 工作台外壳下的“读懂导师”页，1440×900，截取自当前 Vite 构建。截图环境无法启动本机后端，因此顶栏显示真实的“本地后端未连接”，各工具面板保留空态。*
 
-| 手机论文列表（390×844） | 手机阅读器（390×844） |
+| terminal 主题（1440×900） | 窄屏工作台（390×844） |
 | --- | --- |
-| <img src="docs/screenshots/dndl/library-390.png" alt="390 像素宽下的论文库" width="300"> | <img src="docs/screenshots/dndl/reader-390.png" alt="390 像素宽下的专注阅读器" width="300"> |
-| 单列列表，底部是工具导轨。 | 点选论文后阅读器覆盖工作区；返回按钮或 Escape 关闭。 |
+| <img src="docs/screenshots/dndl/workbench-1440-terminal.png" alt="1440 像素宽下的 terminal 主题工作台" width="620"> | <img src="docs/screenshots/dndl/workbench-390-paper.png" alt="390 像素宽下的工作台" width="300"> |
+| 同一外壳与 token，切换为 terminal 配色。 | 640px 以下工具导轨变为固定底栏，页面收为单列。 |
 
-| 空搜索结果（390×844） | 后端不可达（1440×900） |
-| --- | --- |
-| <img src="docs/screenshots/dndl/empty-390.png" alt="390 像素宽下的空搜索结果" width="300"> | <img src="docs/screenshots/dndl/failure-1440.png" alt="1440 像素宽下的后端不可达状态" width="620"> |
-| 没有匹配结果时给出明确空态，不生成占位论文。 | 后端停止时页面直接说明读取失败，不显示成“没有论文”。 |
-
-| 移动端配对（390×844） | 已连接（390×844） | 配对失败（390×844） |
+| 移动端发现（390×844） | 移动端配对（390×844） | 配对失败（390×844） |
 | --- | --- | --- |
-| <img src="docs/screenshots/dndl/mobile-pair-390.png" alt="390 像素宽下的移动端配对页" width="240"> | <img src="docs/screenshots/dndl/mobile-connected-390.png" alt="390 像素宽下的已连接移动壳" width="240"> | <img src="docs/screenshots/dndl/mobile-error-390.png" alt="390 像素宽下的配对失败" width="240"> |
-| Capacitor 移动壳自动发现桌面端，失败时可手动填写 IP，再输入 6 位配对码。 | 用本机后端真实生成的一次性配对码换取 token；页面显示已连接地址和凭据保存位置。 | 错误或过期的配对码显示为配对失败，不伪装成连接成功。 |
+| <img src="docs/screenshots/dndl/mobile-searching-390.png" alt="390 像素宽下移动端正在搜索局域网" width="240"> | <img src="docs/screenshots/dndl/mobile-pair-390.png" alt="390 像素宽下的移动端配对表单" width="240"> | <img src="docs/screenshots/dndl/mobile-error-390.png" alt="390 像素宽下的配对失败" width="240"> |
+| Capacitor 移动壳扫描局域网并显示进度，而不是先给一个空表单。 | 自动发现不可用时，可手动填写桌面端 IP 与 6 位配对码。 | 桌面端不可达时就地报告错误，移动壳保持未连接。 |
 
-Web 工作台按 DNDL 2.0 实现：84px 工具导轨、62px 顶栏、1.5px 边线、实色硬偏移，以及共享的运动 token。Capacitor 移动壳在独立的单列构图中复用同一套 token 角色与材质规则。对象表、token 角色、完整截图清单和验证命令见 [docs/dndl-2.0.md](docs/dndl-2.0.md)。
+Web 工作台按 DNDL 3.0（Precision Paper）实现：56px 工具导轨、56px 顶栏、直角、四种字体角色、28/32/40/48 控件高度。Capacitor 移动壳在独立的单列构图中复用同一套 token 角色。固定层哈希、偏离项与未验证边界见 [docs/DNDL-DECISIONS.md](docs/DNDL-DECISIONS.md)。
 
 ---
 
@@ -138,7 +133,7 @@ npm run preview -- --port 5174
 
 ## 功能
 
-左侧 84px 工具导轨中的六个工具（对话按需打开）：读懂导师、追新论文、审项目、验公式、写论文、项目实验室。
+左侧 56px 工具导轨中的六个工具（对话按需打开）：读懂导师、追新论文、审项目、验公式、写论文、项目实验室。
 
 ### 读懂导师
 
@@ -206,7 +201,7 @@ npm run preview -- --port 5174
 | 后端 | Python, FastAPI, SQLite, ChromaDB, SymPy, SciPy |
 | 前端 | React 18, TypeScript, Vite, KaTeX |
 | 桌面壳 | Tauri (Rust) |
-| 字体 | DNDL 2.0 打包：Dela Gothic One、M PLUS Rounded 1c、Noto Sans SC/JP、Zen Maru Gothic、等宽字体 |
+| 字体 | DNDL 3.0 打包：Noto Serif SC（标题）、Noto Sans SC（正文/控件）、Oswald（窄体数字）、IBM Plex Mono（等宽） |
 
 ## 相关项目
 
