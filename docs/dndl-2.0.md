@@ -1,6 +1,6 @@
 # DNDL 2.0 迁移：研墨文献工作台
 
-本文记录 research-ink 的 Web 前端与移动壳在 task-41 中的 DNDL 2.0 迁移范围、对象映射、token 用法和可复核证据。设计依据是 dreamnight-design 仓库 main 分支（commit `72b8eb4a225e8e2cc59f461e0d6829f18d0e1233`，DNDL 2.0.0）。仓库内的 `frontend/public/vendor/dndl/VERSION` 与 `mobile/public/vendor/dndl/VERSION` 记录了同一来源和两份副本的路径。
+本文记录 research-ink 的 Web 前端与移动壳在 task-41 中的 DNDL 2.0 迁移范围、对象映射、token 用法和可复核证据。迁移依据是 dreamnight-design 仓库 main 分支的 DNDL 2.0.0（commit `72b8eb4a225e8e2cc59f461e0d6829f18d0e1233`）；随后 vendored 资产同步到 DNDL 2.0.1（commit `e5327c9e7269f5fb16ae675ff42e0a8265836752`），当前来源以 `frontend/public/vendor/dndl/VERSION` 与 `mobile/public/vendor/dndl/VERSION` 为准，两份副本路径与文件一致。
 
 ## 1. 范围与约束
 

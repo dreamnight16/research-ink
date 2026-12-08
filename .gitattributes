@@ -1,0 +1,4 @@
+# Vendored DNDL assets must stay byte-for-byte identical to the upstream files;
+# disable Git end-of-line conversion for these directories.
+frontend/public/vendor/dndl/* -text
+mobile/public/vendor/dndl/* -text
